@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What’s Really Keeping You Stuck? | The 2-Minute Hormone Root Cause Quiz</title>
+  <meta name="description" content="A free 2-minute hormone root cause quiz for career-driven women over 35." />
+  <style>
+    :root{
+      --sage-1:#edf3ee;
+      --sage-2:#dbe7dd;
+      --sage-3:#a5bba7;
+      --sage-4:#7f987f;
+      --sage-5:#5e765f;
+      --charcoal:#1c1c1c;
+      --gray-1:#f8f8f8;
+      --gray-2:#ececec;
+      --gray-3:#cfcfcf;
+      --gray-4:#777777;
+      --white:#ffffff;
+      --shadow:0 14px 40px rgba(20,20,20,.08);
+      --radius-xl:24px;
+      --radius-lg:18px;
+      --radius-md:14px;
+      --transition:.28s ease;
+    }
+
+    *{box-sizing:border-box}
+
+    html,body{
+      margin:0;
+      padding:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--charcoal);
+      background:
+        radial-gradient(circle at top left, #f5f8f5 0%, #ffffff 45%),
+        linear-gradient(180deg, #f9faf9 0%, #ffffff 100%);
+    }
+
+    body{min-height:100vh}
+
+    .page{
+      max-width:860px;
+      margin:0 auto;
+      padding:24px 16px 48px;
+    }
+
+    .shell{
+      background:rgba(255,255,255,.92);
+      border:1px solid rgba(127,152,127,.14);
+      border-radius:var(--radius-xl);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar{
+      padding:26px 22px 18px;
+      background:linear-gradient(180deg, #ffffff 0%, #f7faf7 100%);
+      border-bottom:1px solid var(--gray-2);
+      text-align:center;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      margin-bottom:14px;
+      flex-wrap:wrap;
+    }
+
+    .brand-mark{
+      width:58px;
+      height:58px;
+      flex:0 0 auto;
+    }
+
+    .brand-copy{
+      text-align:left;
+      line-height:1;
+    }
+
+    .brand-name{
+      font-family: Georgia, "Times New Roman", serif;
+      font-size:30px;
+      color:#233526;
+      letter-spacing:.2px;
+      font-weight:700;
+    }
+
+    .brand-sub{
+      margin-top:6px;
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.28em;
+      color:var(--sage-5);
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:var(--sage-1);
+      color:#335036;
+      font-size:12px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.06em;
+      margin-bottom:12px;
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size:clamp(1.75rem, 3.2vw, 2.7rem);
+      line-height:1.1;
+      letter-spacing:-.02em;
+    }
+
+    .subtitle{
+      max-width:620px;
+      margin:0 auto;
+      color:var(--gray-4);
+      line-height:1.65;
+      font-size:1rem;
+    }
+
+    .content{
+      padding:0;
+    }
+
+    .start-screen,
+    .quiz-screen,
+    .result-screen{
+      display:none;
+      animation:fadeUp .35s ease;
+    }
+
+    .start-screen.active,
+    .quiz-screen.active,
+    .result-screen.active{
+      display:block;
+    }
+
+    @keyframes fadeUp{
+      from{opacity:0; transform:translateY(10px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    .start-inner{
+      padding:28px 22px 30px;
+    }
+
+    .intro-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:16px;
+      margin-top:18px;
+    }
+
+    .intro-card{
+      border:1px solid var(--gray-2);
+      border-radius:var(--radius-lg);
+      background:#fff;
+      padding:18px;
+    }
+
+    .intro-card h3{
+      margin:0 0 8px;
+      font-size:1.02rem;
+    }
+
+    .intro-card p{
+      margin:0;
+      color:var(--gray-4);
+      line-height:1.6;
+      font-size:.96rem;
+    }
+
+    .start-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:22px;
+    }
+
+    .btn{
+      appearance:none;
+      border:none;
+      cursor:pointer;
+      text-decoration:none;
+      border-radius:14px;
+      font-weight:700;
+      font-size:.98rem;
+      padding:14px 18px;
+      transition:var(--transition);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:140px;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg, var(--sage-4), var(--sage-5));
+      color:#fff;
+      box-shadow:0 8px 20px rgba(94,118,95,.22);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-1px);
+      filter:brightness(.98);
+    }
+
+    .btn-secondary{
+      background:#fff;
+      color:var(--charcoal);
+      border:1px solid var(--gray-3);
+    }
+
+    .btn-secondary:hover{
+      background:var(--gray-1);
+    }
+
+    .btn:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+      transform:none;
+      box-shadow:none;
+    }
+
+    .quiz-top{
+      padding:22px 22px 0;
+    }
+
+    .progress-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:10px;
+      color:var(--gray-4);
+      font-size:.95rem;
+    }
+
+    .progress{
+      width:100%;
+      height:10px;
+      background:var(--gray-2);
+      border-radius:999px;
+      overflow:hidden;
+    }
+
+    .progress-bar{
+      width:20%;
+      height:100%;
+      background:linear-gradient(90deg, var(--sage-3), var(--sage-5));
+      transition:width .3s ease;
+      border-radius:999px;
+    }
+
+    .quiz-body{
+      padding:20px 22px 10px;
+      min-height:350px;
+      position:relative;
+    }
+
+    .slide{
+      display:none;
+    }
+
+    .slide.active{
+      display:block;
+      animation:fadeUp .35s ease;
+    }
+
+    .q-label{
+      color:var(--sage-5);
+      font-size:.82rem;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      margin-bottom:8px;
+    }
+
+    .question{
+      margin:0 0 18px;
+      font-size:1.42rem;
+      line-height:1.35;
+      letter-spacing:-.01em;
+    }
+
+    .options{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .option{
+      position:relative;
+      display:flex;
+      align-items:flex-start;
+      gap:14px;
+      padding:16px;
+      border:1.5px solid var(--gray-2);
+      border-radius:16px;
+      background:#fff;
+      cursor:pointer;
+      transition:var(--transition);
+    }
+
+    .option:hover{
+      border-color:var(--sage-3);
+      background:#fcfdfc;
+      transform:translateY(-1px);
+    }
+
+    .option input{
+      position:absolute;
+      opacity:0;
+      pointer-events:none;
+    }
+
+    .radio{
+      width:20px;
+      height:20px;
+      border-radius:50%;
+      border:2px solid var(--sage-4);
+      margin-top:2px;
+      flex:0 0 auto;
+      position:relative;
+      transition:var(--transition);
+      background:#fff;
+    }
+
+    .radio:after{
+      content:"";
+      position:absolute;
+      inset:4px;
+      border-radius:50%;
+      background:var(--sage-5);
+      transform:scale(0);
+      transition:transform .2s ease;
+    }
+
+    .option input:checked + .radio{
+      border-color:var(--sage-5);
+      background:#f6faf6;
+    }
+
+    .option input:checked + .radio:after{
+      transform:scale(1);
+    }
+
+    .option-text{
+      line-height:1.55;
+      font-size:1rem;
+      color:#262626;
+    }
+
+    .quiz-nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:8px 22px 24px;
+      flex-wrap:wrap;
+    }
+
+    .helper{
+      color:var(--gray-4);
+      font-size:.93rem;
+      text-align:center;
+      flex:1;
+      min-width:180px;
+    }
+
+    .result-wrap{
+      padding:28px 22px 32px;
+    }
+
+    .result-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:var(--sage-1);
+      color:#37513a;
+      font-size:12px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.06em;
+      margin-bottom:14px;
+    }
+
+    .result-title{
+      margin:0 0 14px;
+      font-size:clamp(1.8rem, 3vw, 2.5rem);
+      line-height:1.15;
+      letter-spacing:-.02em;
+    }
+
+    .result-copy{
+      margin:0 0 14px;
+      color:#333;
+      line-height:1.72;
+      font-size:1.02rem;
+    }
+
+    .action-box{
+      margin-top:18px;
+      background:linear-gradient(180deg, #fbfdfb 0%, #f4f8f4 100%);
+      border:1px solid var(--sage-2);
+      border-radius:18px;
+      padding:18px;
+    }
+
+    .action-box strong{
+      display:block;
+      margin-bottom:6px;
+      font-size:.98rem;
+      color:#2e472f;
+    }
+
+    .result-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:22px;
+    }
+
+    .link-reset{
+      display:inline-flex;
+      align-items:center;
+      color:var(--sage-5);
+      font-weight:700;
+      text-decoration:none;
+      padding:8px 2px;
+    }
+
+    .link-reset:hover{
+      text-decoration:underline;
+    }
+
+    .disclaimer{
+      margin-top:16px;
+      color:var(--gray-4);
+      font-size:.86rem;
+      line-height:1.55;
+    }
+
+    @media (min-width:700px){
+      .intro-grid{
+        grid-template-columns:repeat(3,1fr);
+      }
+    }
+
+    @media (max-width:640px){
+      .page{
+        padding:12px 10px 28px;
+      }
+
+      .topbar{
+        padding:22px 16px 16px;
+      }
+
+      .brand{
+        gap:10px;
+      }
+
+      .brand-copy{
+        text-align:center;
+      }
+
+      .brand-name{
+        font-size:28px;
+      }
+
+      .start-inner,
+      .result-wrap{
+        padding:22px 16px 24px;
+      }
+
+      .quiz-top{
+        padding:18px 16px 0;
+      }
+
+      .quiz-body{
+        padding:18px 16px 8px;
+        min-height:330px;
+      }
+
+      .quiz-nav{
+        padding:8px 16px 18px;
+        flex-direction:column-reverse;
+        align-items:stretch;
+      }
+
+      .btn{
+        width:100%;
+      }
+
+      .helper{
+        min-width:0;
+      }
+
+      .question{
+        font-size:1.22rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="shell">
+
+      <header class="topbar">
+        <div class="brand" aria-label="Evolve Elite Wellness">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="evolveGrad" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0%" stop-color="#b7cbb8"/>
+                <stop offset="55%" stop-color="#7f987f"/>
+                <stop offset="100%" stop-color="#435c45"/>
+              </linearGradient>
+            </defs>
+            <path d="M18 36c-3-8 4-17 14-21" fill="none" stroke="url(#evolveGrad)" stroke-width="5.8" stroke-linecap="round"/>
+            <path d="M24 42c-2-7 4-14 15-18" fill="none" stroke="url(#evolveGrad)" stroke-width="5.8" stroke-linecap="round"/>
+            <path d="M31 46c0-8 7-14 18-16" fill="none" stroke="url(#evolveGrad)" stroke-width="5.8" stroke-linecap="round"/>
+            <path d="M17 24c9 1 16-4 21-12" fill="none" stroke="url(#evolveGrad)" stroke-width="5.8" stroke-linecap="round"/>
+          </svg>
+
+          <div class="brand-copy">
+            <div class="brand-name">Evolve</div>
+            <div class="brand-sub">Elite Wellness</div>
+          </div>
+        </div>
+
+        <div class="pill">✨ Free Interactive Quiz</div>
+        <h1>What’s Really Keeping You Stuck?</h1>
+        <p class="subtitle">
+          This 2-minute quiz helps uncover the pattern that may be affecting your hormones, metabolism, energy, and body composition — so you can stop guessing and start supporting your body more strategically.
+        </p>
+      </header>
+
+      <main class="content">
+        <!-- START SCREEN -->
+        <section class="start-screen active" id="startScreen">
+          <div class="start-inner">
+            <div class="intro-grid">
+              <div class="intro-card">
+                <h3>🕒 Quick + Easy</h3>
+                <p>Answer 5 simple multiple-choice questions in about 2 minutes.</p>
+              </div>
+              <div class="intro-card">
+                <h3>🌿 Personalized Insight</h3>
+                <p>Get one of 3 root-pattern results with a practical next step for this week.</p>
+              </div>
+              <div class="intro-card">
+                <h3>🔒 Private</h3>
+                <p>No data collection. Your answers stay in your browser and are for informational use only.</p>
+              </div>
+            </div>
+
+            <div class="start-actions">
+              <button class="btn btn-primary" id="startBtn">Start Quiz →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- QUIZ SCREEN -->
+        <section class="quiz-screen" id="quizScreen">
+          <div class="quiz-top">
+            <div class="progress-row">
+              <span id="progressText">Question 1 of 5</span>
+              <span id="progressPercent">20%</span>
+            </div>
+            <div class="progress" aria-label="Quiz progress">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+          </div>
+
+          <div class="quiz-body" id="quizBody">
+            <section class="slide active" data-index="0">
+              <div class="q-label">Question 1</div>
+              <h2 class="question">How would you describe your sleep and stress pattern lately?</h2>
+              <div class="options">
+                <label class="option">
+                  <input type="radio" name="q0" value="burn">
+                  <span class="radio"></span>
+                  <span class="option-text">I wake between 2–4 AM, feel tired but wired, and have a hard time slowing my mind down.</span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="q0" value="horm">
+                  <span class="radio"></span>
+                  <span class="option-text">I sleep, but I still wake up feeling low-energy, flat, or like my body never fully recharges.</span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="q0" value="gut">
+                  <span class="radio"></span>
+                  <span class="option-text">My sleep feels interrupted by bloating, digestive discomfort, or feeling inflamed in my body.</span>
+                </label>
+              </div>
+            </section>
+
+            <section class="slide" data-index="1">
+              <div class="q-label">Question 2</div>
+              <h2 class="question">Which of these feels most true for you right now?</h2>
+              <div class="options">
+                <label class="option">
+                  <input type="radio" name="q1" value="burn">
+                  <span class="radio"></span>
+                  <span class="option-text">I feel overwhelmed, anxious, mentally “on” all the time, and my brain rarely gets quiet.</span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="q1" value="horm">
+                  <span class="radio"></span>
+                  <span class="option-text">My energy, motivation, mood, or libido feel lower than they used to — and I don’t quite feel like myself.</span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="q1" value="gut">
+                  <span class="radio"></span>
+                  <span class="option-text">Bloating, gas, food sensitivities, constipation, or digestive heaviness are showing up often.</span>
+                </label>
+              </div>
+            </section>
+
+            <section class="slide" data-index="2">
+              <div class="q-label">Question 3</div>
+              <h2 class="question">What feels like the most frustrating pattern in your body?</h2>
+              <div class="options">
+                <label class="option">
+                  <input type="radio" name="q2" value="burn">
+                  <span class="radio"></span>
+                  <span class="option-text">Stubborn belly fat that doesn’t budge, even when I’m trying to do everything “right.”</span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="q2" value="horm">
+                  <span class="radio"></span>
+                  <span class="option-text">Irregular or changing cycles, stronger PMS, mood shifts, or feeling depleted after workouts.</span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="q2" value="gut">
+                  <span class="radio"></span>
+                  <span class="option-text">Digestive issues, inflammation, skin flare-ups, and a body that feels puffy or reactive.</span>
+                </label>
+              </div>
+            </section>
+
+            <section class="slide" data-index="3">
+              <div class="q-label">Question 4</div>
+              <h2 class="question">How do you typically feel after intense workouts or long, busy days?</h2>
+              <div class="options">
+                <label class="option">
+                  <input type="radio" name="q3" value="burn">
+                  <span class="radio"></span>
+                  <span class="option-text">Exhausted physically, but still restless mentally — like my body is done but my nervous system won’t shut off.</span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="q3" value="horm">
+                  <span class="radio"></span>
+                  <span class="option-text">Drained, sore longer than expected, and slower to recover than I used to be.</span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="q3" value="gut">
+                  <span class="radio"></span>
+                  <span class="option-text">Puffy, sluggish, bloated, or uncomfortable in my stomach and digestion.</span>
+                </label>
+              </div>
+            </section>
+
+            <section class="slide" data-index="4">
+              <div class="q-label">Question 5</div>
+              <h2 class="question">If your body could ask for one kind of support first, what would it be?</h2>
+              <div class="options">
+                <label class="option">
+                  <input type="radio" name="q4" value="burn">
+                  <span class="radio"></span>
+                  <span class="option-text">More calm, better sleep, stress relief, and a nervous system that finally feels safe enough to recover.</span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="q4" value="horm">
+                  <span class="radio"></span>
+                  <span class="option-text">Deeper hormone support, more nourishment, and help restoring energy, libido, and resilience.</span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="q4" value="gut">
+                  <span class="radio"></span>
+                  <span class="option-text">Less inflammation, better digestion, and a body that feels lighter, steadier, and more regulated.</span>
+                </label>
+              </div>
+            </section>
+          </div>
+
+          <div class="quiz-nav">
+            <button class="btn btn-secondary" id="backBtn" disabled>← Back</button>
+            <div class="helper" id="helperText">Choose one answer to continue</div>
+            <button class="btn btn-primary" id="nextBtn" disabled>Next →</button>
+          </div>
+        </section>
+
+        <!-- RESULT SCREEN -->
+        <section class="result-screen" id="resultScreen">
+          <div class="result-wrap">
+            <div class="result-badge">Your Result</div>
+            <h2 class="result-title" id="resultTitle"></h2>
+            <p class="result-copy" id="resultText1"></p>
+            <p class="result-copy" id="resultText2"></p>
+
+            <div class="action-box">
+              <strong>One supportive action to take this week:</strong>
+              <span id="resultAction"></span>
+            </div>
+
+            <div class="result-actions">
+              <a class="btn btn-primary" href="https://evolveelitewellness.com/info" target="_blank" rel="noopener">Fill Out an App</a>
+              <a href="#" class="link-reset" id="retakeBtn">Retake Quiz</a>
+            </div>
+
+            <div class="disclaimer">
+              This quiz is informational only and is not intended to diagnose, treat, or replace medical care.
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const startScreen = document.getElementById('startScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    const startBtn = document.getElementById('startBtn');
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const nextBtn = document.getElementById('nextBtn');
+    const backBtn = document.getElementById('backBtn');
+    const helperText = document.getElementById('helperText');
+
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const progressPercent = document.getElementById('progressPercent');
+
+    const resultTitle = document.getElementById('resultTitle');
+    const resultText1 = document.getElementById('resultText1');
+    const resultText2 = document.getElementById('resultText2');
+    const resultAction = document.getElementById('resultAction');
+    const retakeBtn = document.getElementById('retakeBtn');
+
+    let currentQuestion = 0;
+    const totalQuestions = slides.length;
+    const answers = new Array(totalQuestions).fill(null);
+
+    const resultsData = {
+      burn: {
+        title: "🔥 You’re The Burned-Out Achiever",
+        text1: "Your body may be running on pressure for so long that it’s started treating stress like the default setting. When that happens, your nervous system can keep signaling your body to stay alert instead of shifting into the calm, restorative state needed for sleep, recovery, stable hormones, and fat loss.",
+        text2: "This is why pushing harder often backfires. What your body may need most right now is regulation — more recovery, more safety, and more support before asking it to do more.",
+        action: "Create a 10-minute nightly wind-down ritual this week — dim lights, put your phone away, and do breathwork, stretching, or quiet stillness before bed."
+      },
+      horm: {
+        title: "💫 You’re The Hormone-Depleted Woman",
+        text1: "Your symptoms suggest your body may need more support around hormone production, recovery, and overall resilience. When sex hormones aren’t being supported well, it can show up as lower energy, mood swings, low libido, stronger PMS, irregular cycles, and that frustrating feeling of not fully feeling like yourself.",
+        text2: "This isn’t a sign to become stricter — it’s a sign to rebuild. With the right testing, nourishment, and lifestyle support, your body can often respond beautifully.",
+        action: "Pick one recovery upgrade this week — like a protein-rich breakfast within 60–90 minutes of waking or getting to bed 30 minutes earlier."
+      },
+      gut: {
+        title: "🌱 You’re The Gut & Inflammation Woman",
+        text1: "Your body may be showing you that gut stress and inflammation are affecting the bigger picture. When digestion feels off, it can ripple into energy, metabolism, hormone balance, skin, body composition, and how comfortable you feel in your own body day to day.",
+        text2: "The encouraging part is that this pattern often improves when the right gut stressors are identified and digestion is supported more intentionally. Less inflammation can create momentum almost everywhere else.",
+        action: "Take a 5–10 minute walk after one or two meals each day this week to support digestion, blood sugar, and reduce that heavy, bloated feeling."
+      }
+    };
+
+    function updateProgress() {
+      const displayQuestion = currentQuestion + 1;
+      const percent = Math.round((displayQuestion / totalQuestions) * 100);
+      progressBar.style.width = percent + '%';
+      progressText.textContent = `Question ${displayQuestion} of ${totalQuestions}`;
+      progressPercent.textContent = `${percent}%`;
+    }
+
+    function showQuestion(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+
+      backBtn.disabled = index === 0;
+      nextBtn.textContent = index === totalQuestions - 1 ? 'See Results →' : 'Next →';
+
+      if (answers[index]) {
+        nextBtn.disabled = false;
+        helperText.textContent = 'Great — you can continue';
+      } else {
+        nextBtn.disabled = true;
+        helperText.textContent = 'Choose one answer to continue';
+      }
+
+      updateProgress();
+    }
+
+    function calculateResult() {
+      const score = { burn: 0, horm: 0, gut: 0 };
+
+      answers.forEach(answer => {
+        if (answer && score[answer] !== undefined) {
+          score[answer]++;
+        }
+      });
+
+      const order = ['burn', 'horm', 'gut'];
+      let winner = order[0];
+      let highest = score[winner];
+
+      order.forEach(type => {
+        if (score[type] > highest) {
+          winner = type;
+          highest = score[type];
+        }
+      });
+
+      return winner;
+    }
+
+    function showResults() {
+      const result = calculateResult();
+      const content = resultsData[result];
+
+      resultTitle.textContent = content.title;
+      resultText1.textContent = content.text1;
+      resultText2.textContent = content.text2;
+      resultAction.textContent = content.action;
+
+      quizScreen.classList.remove('active');
+      resultScreen.classList.add('active');
+      resultScreen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.querySelectorAll('input[type="radio"]').forEach(input => {
+      input.addEventListener('change', function() {
+        const qIndex = parseInt(this.name.replace('q', ''), 10);
+        answers[qIndex] = this.value;
+
+        if (qIndex === currentQuestion) {
+          nextBtn.disabled = false;
+          helperText.textContent = 'Great — you can continue';
+        }
+      });
+    });
+
+    startBtn.addEventListener('click', () => {
+      startScreen.classList.remove('active');
+      quizScreen.classList.add('active');
+      currentQuestion = 0;
+      showQuestion(currentQuestion);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (!answers[currentQuestion]) return;
+
+      if (currentQuestion < totalQuestions - 1) {
+        currentQuestion++;
+        showQuestion(currentQuestion);
+      } else {
+        showResults();
+      }
+    });
+
+    backBtn.addEventListener('click', () => {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        showQuestion(currentQuestion);
+      }
+    });
+
+    retakeBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+
+      answers.fill(null);
+      currentQuestion = 0;
+
+      document.querySelectorAll('input[type="radio"]').forEach(input => {
+        input.checked = false;
+      });
+
+      resultScreen.classList.remove('active');
+      startScreen.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
